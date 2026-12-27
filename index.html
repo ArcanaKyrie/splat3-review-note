@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>スプラ3 振り返りノート</title>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top-header">
+      <div class="brand">
+        <h1>スプラ3 振り返りノート</h1>
+        <p class="sub">試合をまたいで、自分の癖と変化を追う</p>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="カラーテーマ">
+          <button data-palette="neon" aria-pressed="true">Neon</button>
+          <button data-palette="paper" aria-pressed="false">Paper</button>
+          <button data-palette="matcha" aria-pressed="false">Matcha</button>
+        </div>
+        <label class="btn p csv-label">
+          CSVを追加
+          <input id="csvInput" type="file" accept=".csv,text/csv" multiple hidden>
+        </label>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button data-tab="top" aria-pressed="true">今日の振り返り</button>
+      <button data-tab="more" aria-pressed="false">くわしく見る</button>
+      <span id="status" class="sub status-right" role="status"></span>
+    </nav>
+
+    <section id="top" class="stack">
+      <div class="grid2">
+        <div class="card try">
+          <h2>テーマ</h2>
+          <strong id="themeTitle">（未判定）</strong>
+          <p id="themeSub" class="sub">CSVを追加すると、次のプレイで意識したいテーマが表示されます。</p>
+          <p id="prevThemeBox" class="sub prev-theme"></p>
+          <label class="sub keep-check">
+            <input id="keepPrevTheme" type="checkbox"> 前回のテーマを継続する
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>メモリープレイヤーで見返す3場面</h2>
+          <p class="sub scene-lead">気になるデスをピックアップ</p>
+          <ol id="topScenes" class="scenes"></ol>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <strong>テーマの達成度</strong>
+          <div id="tTheme" class="sub chart-meta"></div>
+          <div id="gTheme"></div>
+        </div>
+        <div class="card">
+          <strong>人数不利中のデス割合</strong>
+          <div id="t1" class="sub chart-meta"></div>
+          <div id="g1"></div>
+        </div>
+        <div class="card">
+          <strong>復帰後20秒以内のデス（1試合あたり）</strong>
+          <div id="t2" class="sub chart-meta"></div>
+          <div id="g2"></div>
+        </div>
+        <div class="card">
+          <strong>逆転負け（カウント推移ベース）</strong>
+          <div id="tRev" class="sub chart-meta"></div>
+          <div id="gRev"></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span>● 勝ち</span><span>× 負け</span><span>○ 不明</span><span>／ 左が古い試合</span>
+      </div>
+
+      <div class="card action-bar">
+        <button class="p" id="copyPrompt">AIに相談するプロンプトをコピー</button>
+        <button id="exportJson">JSON書き出し</button>
+        <label class="btn json-label">
+          JSON読み込み
+          <input id="importJson" type="file" accept=".json,application/json" hidden>
+        </label>
+        <textarea id="promptOut" class="prompt-out" rows="5" hidden></textarea>
+      </div>
+    </section>
+
+    <section id="more" class="stack" hidden>
+      <nav class="filter-bar">
+        <select id="filterRule">
+          <option value="ALL">全ルール</option>
+          <option value="ガチエリア">ガチエリア</option>
+          <option value="ガチヤグラ">ガチヤグラ</option>
+          <option value="ガチホコ">ガチホコ</option>
+          <option value="ガチアサリ">ガチアサリ</option>
+        </select>
+        <select id="filterRange">
+          <option value="ALL">全期間</option>
+          <option value="20">直近20試合</option>
+        </select>
+        <button id="clearCellFilter" class="sm" hidden>成績表の絞り込みを解除</button>
+      </nav>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>気付きメモ（一言アドバイス）</h2>
+          <ul id="notes" class="notes-list"></ul>
+        </div>
+        <div class="card">
+          <h2>ワイプアウト＆Stagger</h2>
+          <div id="wipeBox" class="sub"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ステージ×ルールの成績表</h2>
+        <p class="sub chart-meta">5試合未満は薄く「まだ少ない」と表示。マスを押すと該当試合だけ表示します。</p>
+        <div id="matrixBox" class="scroll-x"></div>
+      </div>
+
+      <div class="card">
+        <div class="list-head">
+          <h2 id="matchListTitle" class="no-margin">試合一覧</h2>
+          <button id="showMoreMatches" class="sm" hidden>もっと見る</button>
+        </div>
+        <div id="matchList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./dict-jp.js"></script>
+  <script src="./themes.js"></script>
+  <script src="./prompt-template.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
