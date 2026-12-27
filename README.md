@@ -1,4 +1,4 @@
-# splat-review-note
+# splat3-review-note
 
 スプラトゥーン3　振り返りノート
 
