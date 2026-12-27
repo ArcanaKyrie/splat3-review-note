@@ -28,7 +28,7 @@ body {
     radial-gradient(700px 360px at 92% 0%, color-mix(in srgb, var(--c2) 14%, transparent), transparent 62%),
     var(--bg);
   color:var(--ink);
-  font:clamp(14.5px, 0.25vw + 14px, 16px)/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  font:clamp(0.9375rem, 0.91rem + 0.11vw, 1rem)/1.65 'Quicksand', 'Zen Maru Gothic', sans-serif;
 }
 .shell { width:min(1140px, 100% - clamp(20px, 4vw, 48px));margin:0 auto;padding:clamp(16px, 3vw, 32px) 0 84px; }
 .top-header {
